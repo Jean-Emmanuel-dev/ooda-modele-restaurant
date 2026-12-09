@@ -1,0 +1,1 @@
+import{D as e,d as t}from"./index-B-qa0TUo.js";var n=t();function r(){return(0,n.jsxs)(`section`,{className:`conteneur page page--etroite`,children:[(0,n.jsx)(`h1`,{children:`Cette page n’existe pas`}),(0,n.jsx)(`p`,{children:`Le lien est peut-être incomplet.`}),(0,n.jsx)(e,{to:`/`,className:`bouton bouton--contour`,children:`Retour à l’accueil`})]})}export{r as default};

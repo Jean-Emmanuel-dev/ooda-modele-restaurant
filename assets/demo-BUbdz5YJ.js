@@ -1,0 +1,1 @@
+import{b as e,l as t}from"./index-B-qa0TUo.js";function n(t,n){return`Bonjour Ooda, je veux le modèle ${e.modele} pour ${t}, couleur ${n}.`}function r(r,i){window.open(t(e.whatsapp,n(r,i)),`_blank`,`noopener`)}export{r as t};
