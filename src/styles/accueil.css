@@ -1,0 +1,329 @@
+/* =====================================================================
+   accueil.css — la page d'accueil
+   ===================================================================== */
+
+/* ---------- 1. La une : texte + grande photo ---------- */
+.une {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.une__photo {
+  position: relative;
+  margin: 0;
+  order: -1; /* sur téléphone, la photo passe en premier */
+  height: clamp(220px, 42svh, 460px);
+  overflow: hidden;
+  background: var(--papier-fonce);
+}
+
+.une__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: une-zoom 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.une__photo figcaption {
+  position: absolute;
+  left: var(--marge);
+  bottom: 16px;
+  background: var(--papier);
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 2px;
+}
+
+.une__texte {
+  padding: 32px var(--marge) 56px;
+}
+
+.une__titre {
+  font-size: clamp(2.3rem, 7.4vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4em;
+}
+
+.une__intro {
+  font-size: 1.15rem;
+  color: var(--encre-douce);
+  max-width: 34ch;
+  margin-bottom: 1.8em;
+}
+
+.une__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.une__anim {
+  animation: une-monte 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--retard, 0ms);
+}
+
+.pastille {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--encre-douce);
+  flex: none;
+}
+
+.pastille--ouvert {
+  background: var(--couleur);
+  box-shadow: 0 0 0 4px var(--couleur-pale);
+}
+
+@keyframes une-monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes une-zoom {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Ordinateur : texte à gauche, photo collée au bord droit */
+@media (min-width: 900px) {
+  .une {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100svh - var(--entete));
+    max-height: 860px;
+  }
+
+  .une__photo {
+    order: 0;
+    height: auto;
+  }
+
+  .une__photo figcaption {
+    left: 24px;
+    bottom: 24px;
+  }
+
+  /* Le texte s'aligne sur le bord gauche des autres blocs de la page */
+  .une__texte {
+    align-self: center;
+    padding: 48px 56px 48px max(var(--marge), calc((100vw - var(--largeur)) / 2 + var(--marge)));
+  }
+
+  .une__titre {
+    font-size: clamp(2.8rem, 4.2vw, 4.2rem);
+  }
+}
+
+/* ---------- 2. Ambiance ---------- */
+.ambiance {
+  display: grid;
+  gap: 24px 64px;
+  padding-block: 88px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.ambiance__titre {
+  margin: 0;
+}
+
+.ambiance__droite p {
+  color: var(--encre-douce);
+  font-size: 1.1rem;
+}
+
+.ambiance__services {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ambiance__services li {
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  background: var(--papier);
+}
+
+@media (min-width: 900px) {
+  .ambiance {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- 3. Plats du moment ---------- */
+.moment {
+  padding-block: 88px 72px;
+}
+
+.moment__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 32px;
+}
+
+.moment__entete p {
+  color: var(--encre-douce);
+  margin: 0;
+}
+
+/* Téléphone et tablette : une rangée qui défile de côté, carte par carte */
+.moment__liste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 320px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--marge);
+  padding: 0 var(--marge) 12px;
+  scrollbar-width: thin;
+}
+
+.moment__liste > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1100px) {
+  .moment__liste {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow: visible;
+    max-width: var(--largeur);
+    margin-inline: auto;
+  }
+}
+
+.moment__action {
+  margin-top: 32px;
+}
+
+/* La carte d'un plat (servira aussi sur la page Menu) */
+.carte-plat__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--papier-fonce);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.carte-plat__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .carte-plat:hover .carte-plat__image img {
+    transform: scale(1.04);
+  }
+}
+
+.carte-plat__image .etiquette {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.carte-plat__texte {
+  padding-top: 14px;
+}
+
+.carte-plat h3 {
+  margin-bottom: 0.3em;
+}
+
+.carte-plat p {
+  color: var(--encre-douce);
+  font-size: 0.97rem;
+  margin-bottom: 0.6em;
+}
+
+.carte-plat .carte-plat__prix {
+  color: var(--encre);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.carte-plat--epuise img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.carte-plat--epuise .carte-plat__prix {
+  color: var(--encre-douce);
+  text-decoration: line-through;
+}
+
+/* ---------- 4. Histoire ---------- */
+.histoire {
+  display: grid;
+  gap: 32px 64px;
+  align-items: center;
+  padding-block: 32px 96px;
+}
+
+.histoire__photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.histoire__texte p {
+  color: var(--encre-douce);
+  font-size: 1.1rem;
+  max-width: 46ch;
+}
+
+@media (min-width: 820px) {
+  .histoire {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+/* ---------- 5. Venir nous voir (fond à la couleur du client) ---------- */
+.venir {
+  background: var(--couleur);
+  color: var(--sur-couleur);
+  padding-block: 64px;
+}
+
+.venir__grille {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.venir h2 {
+  margin-bottom: 0.2em;
+}
+
+.venir p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.venir__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
