@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { galerie, photos, textes } from '../donnees.js'
+import Photo from '../composants/Photo.jsx'
 
 export default function Galerie() {
   const liste = galerie.map((cle) => photos[cle]).filter(Boolean)
@@ -29,7 +30,7 @@ export default function Galerie() {
           {liste.map((photo, i) => (
             <li key={photo.src} className={i % 3 === 0 ? 'galerie__grande' : ''}>
               <button type="button" className="galerie__bouton" onClick={() => ouvrir(photo)}>
-                <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" width="800" height="600" />
+                <Photo src={photo.src} alt={photo.alt} loading="lazy" width="800" height="600" />
               </button>
             </li>
           ))}

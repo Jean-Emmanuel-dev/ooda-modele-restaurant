@@ -1,6 +1,10 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useIdentite } from '../demo/useIdentite.js'
-import BandeauDemo from '../demo/BandeauDemo.jsx'
+import { Suspense } from 'react'
+import { chargerPage } from '../outils/chargerPage.js'
+
+// Le bandeau de démo n'est téléchargé qu'avec ?demo=1
+const BandeauDemo = chargerPage(() => import('../demo/BandeauDemo.jsx'))
 
 const liens = [
   { vers: '/menu', texte: 'Menu' },
@@ -17,7 +21,11 @@ export default function Entete() {
   return (
     <header className="entete">
       {/* Le bandeau « Démo Ooda » n'existe qu'avec ?demo=1 dans l'adresse */}
-      {estDemo && <BandeauDemo />}
+      {estDemo && (
+        <Suspense fallback={<div className="bandeau-demo-place" />}>
+          <BandeauDemo />
+        </Suspense>
+      )}
       <div className="entete__barre conteneur">
         <Link to="/" className="entete__nom">
           {nom}

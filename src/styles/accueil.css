@@ -262,8 +262,8 @@
 }
 
 .carte-plat--epuise img {
-  filter: grayscale(1);
-  opacity: 0.6;
+  /* opacity() dans filter : ne gêne pas le fondu d'apparition de la photo */
+  filter: grayscale(1) opacity(0.6);
 }
 
 .carte-plat--epuise .carte-plat__prix {

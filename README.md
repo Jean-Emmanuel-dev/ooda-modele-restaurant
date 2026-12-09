@@ -6,6 +6,9 @@ Restaurant d'exemple : **Braise & Lagune**, cuisine ivoirienne (nom inventé).
 - Pages : Accueil, Menu, Commande (message WhatsApp prêt), Réserver, Galerie et histoire, Contact
 - Version démo pour les prospects : `?demo=1` dans l'adresse
 - React + Vite, JavaScript, CSS. Aucun serveur, aucune clé secrète.
+- Installable sur téléphone (PWA), consultable sans réseau après la première visite
+
+**Démo en ligne :** https://jean-emmanuel-dev.github.io/ooda-modele-restaurant/?demo=1&nom=Chez%20Awa&couleur=C2410C
 
 | Ordinateur | Tablette | Android |
 |---|---|---|
@@ -23,10 +26,17 @@ npm run dev        # site de travail sur http://localhost:5173
 npm test           # vérifie les règles (démo, couleurs, donnees.js)
 npm run build      # fabrique le site final dans le dossier dist/
 npm run preview    # affiche le site final pour le vérifier
+npm run publier    # tests + build + mise en ligne sur GitHub Pages (branche gh-pages)
 ```
 
 Le dossier `dist/` contient le site complet : il suffit de le copier sur n'importe quel hébergeur
 (GitHub Pages, Netlify, Vercel, un hébergement classique). Grâce aux adresses en `#`, aucun réglage de serveur n'est nécessaire.
+
+### Mettre en ligne sur GitHub Pages
+
+`npm run publier` lance les tests, fabrique le site et l'envoie sur la branche `gh-pages` du dépôt.
+Réglage à faire une seule fois sur GitHub : **Settings → Pages → Deploy from a branch → `gh-pages` / `(root)`**.
+GitHub met ensuite moins d'une minute à mettre le site à jour.
 
 ---
 
@@ -37,7 +47,7 @@ Les autres fichiers ne contiennent ni nom, ni couleur, ni téléphone, ni texte 
 
 1. Copier le dépôt (ou créer un nouveau dépôt à partir de celui-ci).
 2. Ouvrir `src/donnees.js` et remplir, dans l'ordre :
-   - `restaurant` : nom, couleur (`#` + 6 caractères), slogan, adresse, téléphone, **WhatsApp en chiffres avec 225**
+   - `restaurant` : nom, nom court (sous l'icône du téléphone), couleur (`#` + 6 caractères), slogan, adresse, téléphone, **WhatsApp en chiffres avec 225**
    - `horaires` : un jour fermé s'écrit `ouverture: null`
    - `services` : sur place, à emporter, livraison (frais en FCFA, zone)
    - `textes` : les phrases de chaque page
@@ -142,9 +152,11 @@ src/
   composants/           En-tête, pied de page, carte de plat, champ de formulaire, lien WhatsApp
   panier/               le panier partagé (contexte React) et sa barre en bas d'écran
   demo/                 tout le mode démo (règles de l'adresse, bandeau, panneau, fenêtre)
-  outils/               prix, horaires, couleurs, messages WhatsApp, envoi
+  outils/               prix, horaires, couleurs, messages WhatsApp, envoi, chargement des pages
   styles/               base.css (commun), accueil.css, pages.css
 public/photos/          les photos WebP
+public/icones/          icônes de l'application installée
+scripts/publier.mjs     npm run publier
 tests/                  npm test
 ```
 
@@ -154,9 +166,15 @@ Quelques choix :
   `envoyerSurWhatsApp()` (`src/outils/envoi.js`). C'est là que la démo intercepte les envois.
 - **Sécurité** : aucun `dangerouslySetInnerHTML`, aucune clé ni mot de passe. Tout ce que tape un visiteur
   est affiché par React comme du texte (un nom `<script>` reste un texte) et encodé avant d'aller dans le lien WhatsApp.
-- **Léger sur Android** : 4 requêtes et environ 175 Ko pour afficher l'accueil sur téléphone (hors polices Google).
-  Les autres photos ne se chargent qu'en arrivant à l'écran. Les animations sont en CSS seulement et
-  s'arrêtent si le téléphone demande moins d'animations.
+- **Léger sur Android** : environ 220 Ko pour afficher l'accueil sur téléphone, polices comprises.
+  Chaque page n'est téléchargée que lorsqu'on y va, et le code de la démo seulement avec `?demo=1`.
+  Les photos ne se chargent qu'en arrivant à l'écran, puis apparaissent en fondu.
+  Les animations sont en CSS seulement et s'arrêtent si le téléphone demande moins d'animations.
+- **Polices dans le projet** (paquets `@fontsource`, licence OFL) : aucun appel à Google Fonts.
+- **Installable (PWA)** : `vite.config.js` fabrique au build le manifeste (nom et couleur lus dans `donnees.js`)
+  et le service worker `sw.js`, qui garde le site en mémoire. Les visites suivantes sont presque instantanées.
+- **Mises à jour sans page blanche** : si quelqu'un a le site ouvert pendant une publication,
+  `src/outils/chargerPage.js` recharge la page une fois pour prendre la nouvelle version.
 - **Le panier** est gardé dans le navigateur du visiteur (`localStorage`), pour ne pas le perdre en rechargeant la page.
 
 ---

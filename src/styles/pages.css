@@ -107,6 +107,10 @@
 }
 
 .barre-panier__lien {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
   pointer-events: auto;
   display: flex;
   justify-content: space-between;
@@ -183,6 +187,20 @@
   border-color: var(--encre);
 }
 
+/* Onglet de la catégorie en cours de lecture */
+.onglet[aria-current='true'] {
+  background: var(--encre);
+  border-color: var(--encre);
+  color: var(--papier);
+}
+
+.onglet {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
 .menu-categorie {
   padding-top: 32px;
   scroll-margin-top: calc(var(--entete) + 80px);
@@ -242,8 +260,7 @@
 }
 
 .menu-plat--epuise .menu-plat__photo {
-  filter: grayscale(1);
-  opacity: 0.6;
+  filter: grayscale(1) opacity(0.6);
 }
 
 .menu-plat--epuise .menu-plat__prix {
@@ -686,4 +703,126 @@
   height: 100%;
   min-height: 360px;
   border: 0;
+}
+
+/* ---------- Petites réactions quand on ajoute un plat ---------- */
+.barre-panier__nombre {
+  display: inline-block;
+  font-weight: 700;
+  animation: saute 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.quantite__chiffre {
+  display: inline-block;
+  animation: saute 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes saute {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- Tiroir du panier ---------- */
+/* Téléphone : il monte depuis le bas de l'écran */
+.tiroir {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--papier);
+  color: var(--encre);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tiroir[open] {
+  animation: tiroir-monte 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tiroir::backdrop {
+  background: rgb(31 27 22 / 0.45);
+}
+
+@keyframes tiroir-monte {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.tiroir__poignee {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--trait);
+  margin: 4px auto 12px;
+}
+
+.tiroir__haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tiroir__haut h2 {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.tiroir__fermer {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.tiroir__total {
+  justify-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 8px 0 16px;
+}
+
+.tiroir__bas {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+/* Tablette et ordinateur : il glisse depuis la droite */
+@media (min-width: 760px) {
+  .tiroir {
+    margin: 0 0 0 auto;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: 24px;
+  }
+
+  .tiroir[open] {
+    animation-name: tiroir-glisse;
+  }
+
+  .tiroir__poignee {
+    display: none;
+  }
+}
+
+@keyframes tiroir-glisse {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
 }

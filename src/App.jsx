@@ -1,22 +1,26 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
+import { chargerPage } from './outils/chargerPage.js'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { restaurant } from './donnees.js'
 import { variablesCouleur } from './outils/couleur.js'
-import { useApparition } from './outils/useApparition.js'
 import { IdentiteFournisseur } from './demo/Identite.jsx'
 import { useIdentite } from './demo/useIdentite.js'
-import DialogueDemo from './demo/DialogueDemo.jsx'
 import Entete from './composants/Entete.jsx'
 import PiedDePage from './composants/PiedDePage.jsx'
 import Accueil from './pages/Accueil.jsx'
-import Menu from './pages/Menu.jsx'
-import Commande from './pages/Commande.jsx'
-import Reserver from './pages/Reserver.jsx'
-import Galerie from './pages/Galerie.jsx'
-import Contact from './pages/Contact.jsx'
-import Introuvable from './pages/Introuvable.jsx'
 import { PanierFournisseur } from './panier/Panier.jsx'
 import BarrePanier from './panier/BarrePanier.jsx'
+
+// Chargement « à la demande » : le code d'une page n'est téléchargé que
+// lorsqu'on y va. L'accueil, lui, est chargé tout de suite (première page vue).
+const Menu = chargerPage(() => import('./pages/Menu.jsx'))
+const Commande = chargerPage(() => import('./pages/Commande.jsx'))
+const Reserver = chargerPage(() => import('./pages/Reserver.jsx'))
+const Galerie = chargerPage(() => import('./pages/Galerie.jsx'))
+const Contact = chargerPage(() => import('./pages/Contact.jsx'))
+const Introuvable = chargerPage(() => import('./pages/Introuvable.jsx'))
+// Le code de la démo n'est téléchargé qu'avec ?demo=1
+const DialogueDemo = chargerPage(() => import('./demo/DialogueDemo.jsx'))
 
 // Les deux couleurs fixes du thème « Lagune » (les mêmes que dans base.css).
 const PAPIER = '#F5EFE3'
@@ -57,9 +61,6 @@ function Site() {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  // Fait apparaître doucement les blocs marqués data-apparait.
-  useApparition(pathname)
-
   return (
     <>
       {/* Lien pour clavier et lecteur d'écran. Avec HashRouter, un simple
@@ -76,20 +77,30 @@ function Site() {
       </a>
       <Entete />
       <main id="contenu" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Accueil />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/commande" element={<Commande />} />
-          <Route path="/reserver" element={<Reserver />} />
-          <Route path="/galerie" element={<Galerie />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Introuvable />} />
-        </Routes>
+        {/* Suspense : ce qu'on affiche pendant le court téléchargement d'une page.
+            key={pathname} rejoue l'animation d'entrée à chaque changement de page. */}
+        <Suspense fallback={<div className="page-chargement" aria-hidden="true" />}>
+          <div key={pathname} className="page-entree">
+            <Routes>
+              <Route path="/" element={<Accueil />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/commande" element={<Commande />} />
+              <Route path="/reserver" element={<Reserver />} />
+              <Route path="/galerie" element={<Galerie />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Introuvable />} />
+            </Routes>
+          </div>
+        </Suspense>
       </main>
       <PiedDePage />
       <BarrePanier />
       {/* La fenêtre « Ceci est une démo » n'existe qu'en démo */}
-      {estDemo && <DialogueDemo />}
+      {estDemo && (
+        <Suspense fallback={null}>
+          <DialogueDemo />
+        </Suspense>
+      )}
     </>
   )
 }

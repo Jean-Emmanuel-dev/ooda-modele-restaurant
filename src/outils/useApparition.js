@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 // à l'écran, on lui ajoute la classe "visible" (le CSS fait le fondu).
 // IntersectionObserver est fourni par le navigateur : c'est léger,
 // même sur un Android simple, car rien ne tourne pendant le défilement.
-export function useApparition(cle) {
+export function useApparition() {
   useEffect(() => {
     const elements = document.querySelectorAll('[data-apparait]:not(.visible)')
     if (!('IntersectionObserver' in window)) {
@@ -24,5 +24,5 @@ export function useApparition(cle) {
     )
     elements.forEach((el) => observateur.observe(el))
     return () => observateur.disconnect()
-  }, [cle])
+  }, [])
 }

@@ -4,10 +4,14 @@ import { etatOuverture } from '../outils/format.js'
 import { useIdentite } from '../demo/useIdentite.js'
 import LienWhatsApp from '../composants/LienWhatsApp.jsx'
 import CartePlat from '../composants/CartePlat.jsx'
+import { useApparition } from '../outils/useApparition.js'
 import '../styles/accueil.css'
+import Photo from '../composants/Photo.jsx'
 
 export default function Accueil() {
   const t = textes.accueil
+  // Fait apparaître doucement les blocs marqués data-apparait
+  useApparition()
   // En démo, le nom et la photo d'accueil peuvent être changés
   const { nom, photoAccueil, photoPerso } = useIdentite()
   const etat = etatOuverture()
@@ -29,7 +33,8 @@ export default function Accueil() {
             <span className={`pastille${etat.ouvert ? ' pastille--ouvert' : ''}`} aria-hidden="true" />
             {etat.phrase} · {t.surtitre}
           </p>
-          <h1 className="une__titre une__anim" style={{ '--retard': '80ms' }}>
+          {/* Le titre n'est pas animé : il s'affiche dès la première image */}
+          <h1 className="une__titre">
             {t.titre}
           </h1>
           <p className="une__intro une__anim" style={{ '--retard': '160ms' }}>
@@ -106,7 +111,7 @@ export default function Accueil() {
 
       {/* ---------- 4. Histoire ---------- */}
       <section className="histoire conteneur" data-apparait>
-        <img
+        <Photo
           className="histoire__photo"
           src={photos.maquis.src}
           alt={photos.maquis.alt}

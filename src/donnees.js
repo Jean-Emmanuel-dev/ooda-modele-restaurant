@@ -11,6 +11,9 @@
 // ---------------------------------------------------------------------
 export const restaurant = {
   nom: 'Braise & Lagune',
+  // Nom sous l'icône quand le site est installé sur un téléphone
+  // (12 caractères environ, sinon il est coupé).
+  nomCourt: 'Braise',
   // Couleur principale (devient la variable CSS --couleur).
   // Format : # suivi de 6 caractères de 0 à 9 et de A à F.
   couleur: '#2F5D3A',

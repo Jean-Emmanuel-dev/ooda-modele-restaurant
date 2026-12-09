@@ -22,7 +22,10 @@ export default function Quantite({ plat }) {
       <button type="button" onClick={() => panier.modifier(plat.id, -1)} aria-label={`Retirer un ${plat.nom}`}>
         −
       </button>
-      <span aria-live="polite">{qte}</span>
+      {/* key={qte} : le chiffre rejoue une petite animation à chaque changement */}
+      <span key={qte} className="quantite__chiffre" aria-live="polite">
+        {qte}
+      </span>
       <button type="button" onClick={() => panier.modifier(plat.id, 1)} aria-label={`Ajouter un ${plat.nom}`}>
         +
       </button>
